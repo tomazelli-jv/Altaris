@@ -2,6 +2,8 @@ extends RefCounted
 ## Validation of the declarative fields consumed by the current prototype.
 const ATTRS = ["FOR","AGI","CON","DES","INT","PER","CAR","VON"]
 const SKILLS = ["strike","heavy","fire","aim","heal","guard","move","potion","stabilize","flee"]
+const Proficiencies = preload("res://scripts/proficiency_system.gd")
+var proficiency_data = Proficiencies.new().data
 var error_message := ""
 
 func fail(message: String) -> bool:
@@ -83,8 +85,11 @@ func effects_valid(effects, c: Dictionary) -> bool:
 		if e.has("item") and not c.items.has(e.item): return fail("Item de efeito inexistente.")
 		if e.has("schedule") and not c.events.has(e.schedule): return fail("Evento agendado inexistente.")
 		if e.has("skill") and not e.skill in SKILLS: return fail("Habilidade de efeito inexistente.")
-		if e.has("discover_skill") and (e.discover_skill != "fire" or e.get("mentor", "") != "arcana"): return fail("Descoberta inválida.")
-		if e.has("acquire_proficiency") and e.acquire_proficiency != "alchemy": return fail("Proficiência inválida.")
+		if e.has("discover_skill") and (not proficiency_data.skills.has(e.discover_skill) or e.get("mentor", "") != proficiency_data.skills[e.discover_skill].get("mentor", "")): return fail("Descoberta inválida.")
+		if e.has("acquire_proficiency") and not proficiency_data.proficiencies.has(e.acquire_proficiency): return fail("Proficiência inválida.")
+		if e.has("proficiency_xp"):
+			var reward = e.proficiency_xp
+			if not reward is Dictionary or not reward.get("id") is String or not proficiency_data.proficiencies.has(reward.id) or not number(reward.get("amount")) or float(reward.amount) <= 0 or float(reward.amount) != float(int(reward.amount)): return fail("Experiência de proficiência inválida.")
 		for key in ["grant_trait", "remove_trait"]:
-			if e.has(key) and e[key] != "resgate_corajoso": return fail("Característica de efeito inexistente.")
+			if e.has(key) and not proficiency_data.traits.has(e[key]): return fail("Característica de efeito inexistente.")
 	return true

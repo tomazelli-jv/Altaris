@@ -70,7 +70,7 @@ func clear(node: Node) -> void:
 
 func label(parent: Node, text: String, size: int=17, color: Color=INK) -> Label:
 	var l=Label.new()
-	l.text=text
+	l.text=text if not OS.has_feature("web") else text.replace("◇", "*").replace("→", ">")
 	l.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	l.add_theme_font_size_override("font_size",size)
 	l.add_theme_color_override("font_color",color)
@@ -161,6 +161,8 @@ func show_home() -> void:
 	clear(shell)
 	var menu = MainMenu.instantiate()
 	menu.can_continue = not game.list_slots().is_empty()
+	if OS.has_feature("web") and not OS.is_userfs_persistent():
+		notice = "O navegador não disponibilizou armazenamento persistente. Personagens e campanhas podem não ser salvos."
 	menu.message = notice
 	notice = ""
 	menu.requested.connect(_menu_requested)
@@ -199,14 +201,14 @@ func open_editor() -> void:
 func load_settings() -> void:
 	if not FileAccess.file_exists(settings_path): return
 	var data=game.read_json(settings_path)
-	if data.has("fullscreen") and data.fullscreen is bool and OS.has_feature("desktop") and DisplayServer.get_name() != "headless":
+	if data.has("fullscreen") and data.fullscreen is bool and OS.has_feature("desktop") and not OS.has_feature("web") and DisplayServer.get_name() != "headless":
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if data.fullscreen else DisplayServer.WINDOW_MODE_WINDOWED)
 
 func show_settings() -> void:
 	screen="settings"
 	page("Configurações", "PREFERÊNCIAS DE EXIBIÇÃO")
 	var p=card(body,"Exibição", "A alteração é salva neste dispositivo.")
-	if OS.has_feature("desktop") and DisplayServer.get_name() != "headless":
+	if OS.has_feature("desktop") and not OS.has_feature("web") and DisplayServer.get_name() != "headless":
 		var fullscreen=DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
 		button(p,"Modo de janela" if fullscreen else "Tela cheia",func():
 			var value = not fullscreen
@@ -221,6 +223,14 @@ func show_settings() -> void:
 			show_settings())
 	else:
 		label(p,"O modo de janela está disponível na versão para computador.",16,MUTED)
+		if OS.has_feature("web"):
+			label(p,"Seus dados ficam neste navegador e podem ser removidos pelo navegador ou pelo sistema.",16,MUTED)
+			if not OS.is_userfs_persistent(): label(p,"Armazenamento persistente indisponível: os dados podem não ser preservados.",16,RED)
+			if JavaScriptBridge.pwa_needs_update():
+				label(p,"A atualização reinicia o jogo. Salve fora de combate antes de aplicá-la.",16,MUTED)
+				button(p,"Atualizar aplicativo",func():
+					var result = JavaScriptBridge.pwa_update()
+					if result != OK: notice="Não foi possível aplicar a atualização."; show_settings())
 
 func show_slots() -> void:
 	screen="slots"

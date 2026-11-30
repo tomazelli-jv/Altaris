@@ -1,0 +1,12 @@
+<IfModule mod_mime.c>
+  AddType application/wasm .wasm
+  AddType application/javascript .js
+  AddType application/json .json
+  AddType application/octet-stream .pck
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|js|json|wasm|pck)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

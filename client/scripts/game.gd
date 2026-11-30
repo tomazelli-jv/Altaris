@@ -204,6 +204,18 @@ func valid_state(s: Dictionary) -> bool:
 	for skill in s.hero.skills:
 		if not skill is String or not SKILLS.has(skill): return false
 	if s.hero.has("progression_version") and (not progression.valid(s.hero) or not proficiencies.valid(s.hero)): return false
+	if s.hero.has("progression_version"):
+		var known = {}
+		for id in s.hero.known_skills:
+			if not proficiencies.data.skills.has(id) or known.has(id): return false
+			known[id] = true
+		var mentors = {}
+		for id in s.hero.mentors:
+			if mentors.has(id): return false
+			mentors[id] = true
+		for feature in s.hero.acquired_traits:
+			var value = feature.effect.get("max_hp")
+			if not proficiencies.data.traits.has(feature.id) or not (value is int or value is float) or not is_finite(float(value)) or absf(float(value))>1000.0: return false
 	for a in [s.hero] + s.companions:
 		if not a is Dictionary: return false
 		for key in ["id","name","side","row","status"]:
@@ -414,12 +426,15 @@ func train_proficiency(id: String) -> bool:
 	return true
 
 func discover_skill(id: String, mentor: String) -> bool:
-	if not proficiencies.data.skills.has(id) or mentor != proficiencies.data.skills[id].mentor: return false
+	if not proficiencies.data.skills.has(id) or mentor != proficiencies.data.skills[id].get("mentor", ""): return false
 	var h: Dictionary = state.hero
 	if h.known_skills.has(id): return false
 	h.known_skills.append(id)
-	if not h.mentors.has(mentor): h.mentors.append(mentor)
-	proficiencies.acquire(h, proficiencies.data.skills[id].proficiency)
+	if mentor != "" and not h.mentors.has(mentor): h.mentors.append(mentor)
+	var proficiency = str(proficiencies.data.skills[id].get("proficiency", ""))
+	if proficiency != "":
+		proficiencies.acquire(h, proficiency)
+		proficiency_xp(proficiency, int(proficiencies.data.skills[id].get("mentor_xp",0)))
 	progression.record(state, "descoberta", "Descobriu " + str(proficiencies.data.skills[id].name) + ".", mentor)
 	return true
 
@@ -436,17 +451,18 @@ func can_learn(id: String) -> bool:
 func learn_skill(id: String) -> bool:
 	if not can_learn(id): return false
 	var definition: Dictionary = proficiencies.data.skills[id]
-	state.gold -= int(definition.gold)
-	advance(float(definition.hours))
+	state.gold -= int(definition.get("gold",0))
+	for item in definition.get("items", {}): add_item(item, -int(definition.items[item]))
+	advance(float(definition.get("hours",0)))
 	state.hero.skills.append(id)
-	progression.record(state, "habilidade", "Aprendeu " + str(definition.name) + ".", str(definition.mentor))
+	progression.record(state, "habilidade", "Aprendeu " + str(definition.name) + ".", str(definition.get("mentor", "")))
 	log_line("Habilidade aprendida: " + str(definition.name))
 	return true
 
 func acquired_hp() -> int:
 	var total = 0
 	for entry in state.hero.get("acquired_traits", []):
-		if proficiencies.data.traits.has(entry.id): total += int(proficiencies.data.traits[entry.id].max_hp)
+		total += int(entry.effect.get("max_hp", 0))
 	return total
 
 func grant_trait(id: String, source: String) -> bool:
@@ -517,8 +533,10 @@ func apply_effects(effects: Array) -> void:
 			advance(float(e.hours))
 		if e.has("skill") and not state.hero.skills.has(e.skill):
 			state.hero.skills.append(e.skill)
+			progression.record(state, "habilidade", "Aprendeu " + str(SKILLS[e.skill].name) + ".", state.event)
 		if e.has("discover_skill"): discover_skill(e.discover_skill, e.get("mentor", ""))
 		if e.has("acquire_proficiency") and proficiencies.acquire(state.hero, e.acquire_proficiency): progression.record(state, "proficiencia", "Aprendeu " + str(proficiencies.data.proficiencies[e.acquire_proficiency].name) + ".", state.event)
+		if e.has("proficiency_xp"): proficiency_xp(e.proficiency_xp.id, int(e.proficiency_xp.amount))
 		if e.has("grant_trait"): grant_trait(e.grant_trait, state.event)
 		if e.has("remove_trait"): remove_trait(e.remove_trait, state.event)
 
@@ -593,7 +611,9 @@ func consume(id: String) -> bool:
 		"water": state.needs.water=clampf(float(state.needs.water)+35,0,100)
 		"potion":
 			if state.hero.status!="alive": return false
-			state.hero.hp=mini(int(state.hero.max_hp),int(state.hero.hp)+35)
+			var before_hp = int(state.hero.hp)
+			state.hero.hp=mini(int(state.hero.max_hp),before_hp+35+proficiencies.modifier(state.hero,"medicine"))
+			if int(state.hero.hp)>before_hp: proficiency_xp("medicine", int(proficiencies.data.practice_xp))
 		_: return false
 	add_item(id,-1)
 	return true
@@ -805,9 +825,9 @@ func resolve_action(a: Dictionary, skill: String, target_id: String) -> bool:
 		"heal","potion":
 			if skill=="potion": add_item("potion",-1)
 			var previous_hp = int(target.hp)
-			var bonus = proficiencies.modifier(state.hero, "medicine") if skill=="heal" and a.id=="hero" else 0
-			target.hp=mini(int(target.max_hp),int(target.hp)+(35 if skill=="potion" else 24+bonus))
-			if skill=="heal" and a.id=="hero" and int(target.hp)>previous_hp: proficiency_xp("medicine", int(proficiencies.data.practice_xp))
+			var bonus = proficiencies.modifier(state.hero, "medicine") if a.id=="hero" else 0
+			target.hp=mini(int(target.max_hp),int(target.hp)+(35 if skill=="potion" else 24)+bonus)
+			if a.id=="hero" and int(target.hp)>previous_hp: proficiency_xp("medicine", int(proficiencies.data.practice_xp))
 			log_line(target.name+" recupera vida.")
 		"stabilize":
 			target.status="stable"

@@ -10,7 +10,7 @@ const SKILL_DETAILS = {
 	"heavy":"Ataque com a arma equipada; adiciona 10 ao dano base.",
 	"fire":"Chama de alcance livre; dano base 25 mais metade da Inteligência.",
 	"aim":"Ataque com a arma equipada; +7 de dano e +3 de acerto, alcance livre.",
-	"heal":"Recupera 24 pontos de vida de um aliado vivo.",
+	"heal":"Recupera 24 pontos de vida de um aliado vivo, mais o bônus de Medicina.",
 	"guard":"Assume postura defensiva, reduzindo pela metade o dano recebido.",
 	"move":"Alterna entre a frente e a retaguarda."
 }
@@ -24,7 +24,7 @@ func _ready() -> void:
 
 func text(parent: Node, value: String, size := 16, color := Visual.TEXT) -> Label:
 	var item = Label.new()
-	item.text = value
+	item.text = value if not OS.has_feature("web") else value.replace("✓", "OK").replace("○", "-").replace("✦", "*")
 	item.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	item.add_theme_font_size_override("font_size", size)
 	item.add_theme_color_override("font_color", color)
@@ -159,7 +159,8 @@ func skills() -> void:
 		for req in game.learning_requirements(id):
 			text(details, ("✓  " if req.ok else "○  ") + str(req.label), 15, Visual.TEXT if req.ok else Visual.MUTED)
 		var learn_button = Button.new()
-		learn_button.text = "Aprender · %d moedas · %d horas" % [int(def.gold), int(def.hours)]
+		learn_button.name = "Learn_" + key
+		learn_button.text = "Aprender · %d moedas · %d horas" % [int(def.get("gold",0)), int(def.get("hours",0))]
 		learn_button.disabled = not game.can_learn(id)
 		learn_button.pressed.connect(func(): if game.learn_skill(key): changed.emit())
 		details.add_child(learn_button)
@@ -190,8 +191,9 @@ func proficiencies() -> void:
 		text(details, str(info.benefit) + ("" if id == "alchemy" else "  +%d" % int(rank.modifier)), 15, Visual.MUTED)
 		if next >= 0: meter(details, "Próximo grau", int(entry.xp), next, Visual.GOLD)
 		var train_button = Button.new()
+		train_button.name = "Train_" + key
 		train_button.text = "Treinar · 3 horas"
-		train_button.disabled = int(game.state.hero.proficiency_training_day) == game.day() or int(entry.xp)>=1000 or game.state.hero.status != "alive"
+		train_button.disabled = int(game.state.hero.proficiency_training_day) == game.day() or int(entry.xp)>=int(game.proficiencies.data.ranks[-1].xp) or (int(entry.daily_day)==game.day() and int(entry.daily_xp)>=int(game.proficiencies.data.daily_xp_limit)) or game.state.hero.status != "alive"
 		train_button.pressed.connect(func(): if game.train_proficiency(key): changed.emit())
 		details.add_child(train_button)
 
@@ -208,7 +210,8 @@ func talents() -> void:
 		if game.proficiencies.data.traits.has(acquired.id):
 			var info: Dictionary = game.proficiencies.data.traits[acquired.id]
 			text(details, str(info.name) + "  ·  Adquirida", 18, Visual.GOLD)
-			text(details, str(info.description) + "  ·  Vida máxima +%d  ·  Origem: %s" % [int(info.max_hp), acquired.source], 15)
+			var origin = str(game.content.events.get(acquired.source, {}).get("title", acquired.source))
+			text(details, str(acquired.description) + "  ·  Vida máxima %+d  ·  %s · Dia %d" % [int(acquired.effect.max_hp), origin, int(floor(float(acquired.clock)/24.0))+1], 15)
 	var old_talent = str(game.state.hero.get("talent", "Nenhum"))
 	if old_talent != "Nenhum" and old_talent != "": text(details, old_talent + "  ·  Narrativo", 16)
 	var background = str(game.state.hero.get("background", ""))

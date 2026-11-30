@@ -13,7 +13,7 @@
     "melee":{"name":"Armas corpo a corpo", "category":"Combate", "description":"Domínio de ataques com armas corpo a corpo.", "benefit":"Bônus de acerto com armas corpo a corpo."},
     "bow":{"name":"Arcos", "category":"Combate", "description":"Uso de armas de tiro.", "benefit":"Bônus de acerto com arco."},
     "elemental":{"name":"Magia elemental", "category":"Magia", "description":"Controle de fogo arcano.", "benefit":"Bônus de acerto com Chama Arcana."},
-    "medicine":{"name":"Medicina", "category":"Cuidado", "description":"Técnicas de cura.", "benefit":"Aumenta a vida restaurada por Cura Vital."},
+    "medicine":{"name":"Medicina", "category":"Cuidado", "description":"Técnicas de cura.", "benefit":"Aumenta a vida restaurada por Cura Vital e poções."},
     "alchemy":{"name":"Alquimia", "category":"Ofício", "description":"Preparação de poções.", "benefit":"A partir de Aprendiz, poções simples custam uma erva a menos."}
   },
   "class_start": {"Guerreiro":"melee", "Arqueiro":"bow", "Mago":"elemental", "Curandeiro":"medicine"},
@@ -21,6 +21,6 @@
   "race_xp":25,
   "traits": {"resgate_corajoso":{"name":"Coragem do resgate", "description":"A experiência do resgate fortaleceu sua resistência.", "max_hp":5}},
   "skills": {
-    "fire":{"name":"Chama arcana", "attribute":"INT", "minimum":12, "level":2, "proficiency":"elemental", "proficiency_xp":100, "mentor":"arcana", "location":"eldoria", "gold":30, "hours":4}
+    "fire":{"name":"Chama arcana", "attribute":"INT", "minimum":12, "level":2, "proficiency":"elemental", "proficiency_xp":100, "mentor":"arcana", "mentor_xp":25, "location":"eldoria", "gold":30, "hours":4}
   }
 }

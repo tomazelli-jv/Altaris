@@ -13,7 +13,7 @@
     "fort":{"name":"Fortaleza de Varen","description":"O centro dos planos do comandante. A equipe pode negociar ou lutar.","routes":{"forest":10,"ruins":8},"events":["finale"]}
   },
   "items":{
-    "potion":{"name":"Poção de cura","weight":0.3,"price":25,"description":"Recupera 35 HP de um aliado vivo.","type":"consumable"},
+    "potion":{"name":"Poção de cura","weight":0.3,"price":25,"description":"Recupera 35 HP de um aliado vivo, mais o bônus de Medicina.","type":"consumable"},
     "ration":{"name":"Ração","weight":0.5,"price":5,"description":"Recupera saciedade.","type":"supply"},
     "water":{"name":"Água","weight":1.0,"price":4,"description":"Recupera hidratação.","type":"supply"},
     "herb":{"name":"Erva lunar","weight":0.1,"price":8,"description":"Ingrediente alquímico.","type":"material"},
@@ -57,7 +57,7 @@
     "prisoner_yes":{"title":"O resgate","text":"O prisioneiro conta que Varen pode ser convencido a abandonar a invasão. Ele promete ajudar os refugiados.","on_enter":[{"flag":"intel","value":true},{"xp":55},{"relation":"helena","delta":15},{"reputation":15},{"grant_trait":"resgate_corajoso"}],"once":true,"choices":[{"label":"Prosseguir","next":""}]},
     "prisoner_no":{"title":"A fechadura resiste","text":"O ruído alerta uma patrulha. Você precisa se retirar.","on_enter":[{"schedule":"prisoner_lost","hours":48}],"choices":[{"label":"Recuar","next":""}]},
     "prisoner_lost":{"title":"Consequência: o prisioneiro","text":"Chega a notícia de que o prisioneiro desapareceu. Helena lamenta a perda.","on_enter":[{"relation":"helena","delta":-10},{"reputation":-5}],"choices":[{"label":"Continuar","next":""}]},
-    "shrine":{"title":"Santuário perdido","text":"Inscrições ensinam técnicas de alquimia e um ritual de retorno à vida.","once":true,"choices":[{"label":"Estudar as inscrições","requires":{"attribute":"INT","min":8},"effects":[{"flag":"recipe","value":true},{"flag":"ritual","value":true},{"acquire_proficiency":"alchemy"},{"hours":3},{"xp":30}],"next":""},{"label":"Sair","next":"","repeat":true}]},
+    "shrine":{"title":"Santuário perdido","text":"Inscrições ensinam técnicas de alquimia e um ritual de retorno à vida.","once":true,"choices":[{"label":"Estudar as inscrições","requires":{"attribute":"INT","min":8},"effects":[{"flag":"recipe","value":true},{"flag":"ritual","value":true},{"acquire_proficiency":"alchemy"},{"proficiency_xp":{"id":"alchemy","amount":25}},{"hours":3},{"xp":30}],"next":""},{"label":"Sair","next":"","repeat":true}]},
     "crystal":{"title":"Veio de cristal","text":"Cristais vitais brilham nas paredes do santuário.","choices":[{"label":"Extrair um cristal (2 horas)","effects":[{"item":"crystal","qty":1},{"hours":2}],"next":""},{"label":"Sair","next":""}]},
     "guardian":{"title":"O guardião adormecido","text":"Uma criatura protege uma essência rara. Você pode enfrentá-la ou recuar.","once":true,"choices":[{"label":"Enfrentar o guardião","encounter":"ruin_guard"},{"label":"Recuar","next":"","repeat":true}]},
     "guardian_win":{"title":"Essência recuperada","text":"O guardião se desfaz. A essência de fênix é sua.","choices":[{"label":"Prosseguir","next":""}]},

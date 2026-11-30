@@ -16,7 +16,7 @@ func record(state: Dictionary, category: String, description: String, source: St
 func valid(hero: Dictionary) -> bool:
 	if not hero.has("progression_version"): return true
 	if not (hero.progression_version is int or hero.progression_version is float) or float(hero.progression_version) != 1.0 or not hero.get("known_skills") is Array or not hero.get("mentors") is Array or not hero.get("acquired_traits") is Array or not hero.get("history") is Array: return false
-	if not (hero.get("proficiency_training_day") is float or hero.get("proficiency_training_day") is int): return false
+	if not (hero.get("proficiency_training_day") is float or hero.get("proficiency_training_day") is int) or not is_finite(float(hero.proficiency_training_day)) or float(hero.proficiency_training_day) != float(int(hero.proficiency_training_day)) or int(hero.proficiency_training_day) < -1: return false
 	for id in hero.known_skills + hero.mentors:
 		if not id is String: return false
 	for entry in hero.history:

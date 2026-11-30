@@ -11,6 +11,10 @@ RPG narrativo, estratégico e personalizável. Projeto-fonte para Godot 4 Standa
 
 Não precisa instalar Android Studio, PostgreSQL, .NET SDK ou gerar APK para este protótipo. O Godot poderá solicitar importação inicial dos recursos. O projeto não é um executável Windows nem um APK; requer o editor Godot para executar desta forma.
 
+## Web experimental
+
+O preset Web gera uma versão PWA sem threads e com renderizador Compatibility. Para gerar o pacote e testá-lo localmente, consulte [docs/WEB_DEPLOYMENT.md](docs/WEB_DEPLOYMENT.md). A exportação local foi testada em Chrome desktop; Safari e iPhone ainda precisam de validação real. Os dados do navegador são locais e independentes dos saves Windows.
+
 ## Primeiro teste recomendado
 - Nova campanha > crie um personagem. Use a distribuição equilibrada para começar rapidamente ou deixe CAR 15 para testar o desconto fixo.
 - Aceite a missão e fale com o guarda: teste D20. Visite o mercador e o mercado.
@@ -61,6 +65,8 @@ godot --headless --path client --script res://tests/menu.gd
 godot --headless --path client --script res://tests/characters.gd
 godot --headless --path client --script res://tests/gender_appearance.gd
 godot --headless --path client --script res://tests/sheet.gd
+godot --headless --path client --script res://tests/progression.gd
+godot --headless --path client --script res://tests/progression_ui.gd
 ```
 Se o comando `godot` não estiver no PATH, use o caminho absoluto ao executável Godot. O smoke test desativa o salvamento da campanha. O teste de persistência cria e remove apenas um diretório temporário exclusivo em `client/tests`, sem usar os saves reais. Veja as limitações em `docs/ARCHITECTURE.md`.
 
@@ -69,4 +75,4 @@ O menu usa uma composição desenhada pelo Godot. Para experimentar uma ilustra�
 ## Estado real da versão
 Protótipo de código-fonte offline, sem animações ou arte final. Contém campanha de demonstração, escolhas com requisitos e D20, calendário e eventos futuros, relações e reputação simples, mapa de nós, progressão, combate por turnos e PA/fileiras, aliados automáticos, itens, comércio, treinamento, alquimia, sobrevivência simplificada, ressurreição, biblioteca, salvamento e editor de campanha local.
 
-Não implementa ainda: multiplayer online, autenticação, servidor ASP.NET, banco PostgreSQL, mestre em tempo real, votações, chat, separação de grupos, IA narrativa, editor visual de blocos, sistemas universais completos de poderes e profissões, efeitos de raças, animações e exportação APK. O antigo talento permanece narrativo; as novas características provisórias aplicam apenas alterações explícitas de vida máxima. O mapa usa geometria de nós e o combate usa cards/barras, não personagens animados. Algumas ações e efeitos do GDD estão representados em versão reduzida. A ambientação medieval de demonstração é provisória. Balanceamento não validado.
+Não implementa ainda: multiplayer online, autenticação, servidor ASP.NET, banco PostgreSQL, mestre em tempo real, votações, chat, separação de grupos, IA narrativa, editor visual de blocos, sistemas universais completos de poderes e profissões, animações e exportação APK. As aptidões raciais e proficiências são um conjunto inicial; o antigo talento permanece narrativo e as características implementadas alteram a vida máxima. O mapa usa geometria de nós e o combate usa cards/barras, não personagens animados. Algumas ações e efeitos do GDD estão representados em versão reduzida. A ambientação medieval de demonstração é provisória. Balanceamento não validado.

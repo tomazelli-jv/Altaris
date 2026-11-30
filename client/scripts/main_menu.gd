@@ -40,6 +40,7 @@ func _ready() -> void:
 		column.add_child(msg)
 	for item in [["continue", "Continuar jornada"], ["new", "Nova campanha"], ["multiplayer", "Multiplayer  ·  em desenvolvimento"], ["characters", "Meus personagens"], ["forge", "Criar campanha"], ["settings", "Configurações"], ["quit", "Sair"]]:
 		var action: String = item[0]
+		if action == "quit" and OS.has_feature("web"): continue
 		var b = Button.new()
 		b.text = item[1]
 		b.custom_minimum_size = Vector2(0, 50)
@@ -55,7 +56,7 @@ func _ready() -> void:
 
 func _label(text: String, font_size: int, color: Color) -> Label:
 	var l = Label.new()
-	l.text = text
+	l.text = text if not OS.has_feature("web") else text.replace("✦", "").replace("✧", "").replace("◇", "").replace("─", "")
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.add_theme_font_size_override("font_size", font_size)
 	l.add_theme_color_override("font_color", color)
