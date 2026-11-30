@@ -1,0 +1,70 @@
+{
+  "id":"a_queda_de_varen", "title":"A Sombra de Varen", "description":"O comandante Varen prepara uma invasão. Descubra seus planos, reúna aliados e decida o destino do vale.", "start":"eldoria", "opening":"arrival",
+  "classes":{
+    "Guerreiro":{"description":"Armas físicas e resistência.","weapon":"espada","skills":["strike","heavy","guard","move"]},
+    "Mago":{"description":"Magia e conhecimento arcano.","weapon":"cajado","skills":["strike","fire","guard","move"]},
+    "Arqueiro":{"description":"Precisão e ataques à distância.","weapon":"arco","skills":["strike","aim","guard","move"]},
+    "Curandeiro":{"description":"Medicina e apoio.","weapon":"cajado","skills":["strike","heal","guard","move"]}
+  },
+  "locations":{
+    "eldoria":{"name":"Eldoria","description":"A cidade mercantil, protegida por muralhas antigas.","routes":{"forest":6,"ruins":12},"events":["guard","merchant","mentor","tavern"]},
+    "forest":{"name":"Floresta Sombria","description":"Trilhas estreitas, ervas lunares e sinais de patrulhas.","routes":{"eldoria":6,"ruins":5,"fort":10},"events":["ambush","herbs","prisoner"]},
+    "ruins":{"name":"Ruínas Antigas","description":"Restos de um santuário e segredos enterrados.","routes":{"eldoria":12,"forest":5,"fort":8},"events":["shrine","crystal","guardian"]},
+    "fort":{"name":"Fortaleza de Varen","description":"O centro dos planos do comandante. A equipe pode negociar ou lutar.","routes":{"forest":10,"ruins":8},"events":["finale"]}
+  },
+  "items":{
+    "potion":{"name":"Poção de cura","weight":0.3,"price":25,"description":"Recupera 35 HP de um aliado vivo.","type":"consumable"},
+    "ration":{"name":"Ração","weight":0.5,"price":5,"description":"Recupera saciedade.","type":"supply"},
+    "water":{"name":"Água","weight":1.0,"price":4,"description":"Recupera hidratação.","type":"supply"},
+    "herb":{"name":"Erva lunar","weight":0.1,"price":8,"description":"Ingrediente alquímico.","type":"material"},
+    "crystal":{"name":"Cristal vital","weight":0.4,"price":35,"description":"Ingrediente raro.","type":"material"},
+    "essence":{"name":"Essência de fênix","weight":0.2,"price":100,"description":"Ingrediente raro de ressurreição.","type":"material"},
+    "elixir":{"name":"Elixir da Ressurreição","weight":0.5,"price":300,"description":"Revive um aliado morto.","type":"consumable"},
+    "espada":{"name":"Espada de ferro","weight":3.0,"price":60,"description":"Arma corpo a corpo.","type":"weapon","damage":12,"range":"melee","attribute":"FOR","requirement":5},
+    "arco":{"name":"Arco de caça","weight":1.8,"price":60,"description":"Arma de alcance livre.","type":"weapon","damage":10,"range":"ranged","attribute":"DES","requirement":5},
+    "cajado":{"name":"Cajado de aprendiz","weight":1.5,"price":50,"description":"Canaliza ataques à distância.","type":"weapon","damage":9,"range":"ranged","attribute":"INT","requirement":5},
+    "steel":{"name":"Espada de aço","weight":4.0,"price":130,"description":"Espada reforçada. Exige FOR 12.","type":"weapon","damage":20,"range":"melee","attribute":"FOR","requirement":12}
+  },
+  "enemies":{
+    "bandit":{"name":"Saqueador","hp":43,"attack":9,"agi":8,"row":"front","behavior":"aggressive"},
+    "archer":{"name":"Arqueiro mercenário","hp":32,"attack":8,"agi":11,"row":"back","behavior":"ranged"},
+    "guardian":{"name":"Guardião das ruínas","hp":90,"attack":14,"agi":6,"row":"front","behavior":"aggressive"},
+    "varen":{"name":"Comandante Varen","hp":105,"attack":16,"agi":12,"row":"front","behavior":"aggressive"}
+  },
+  "encounters":{
+    "road":{"name":"Emboscada na estrada","enemies":["bandit"],"reward":{"gold":18,"xp":35},"win":"road_win","lose":"defeat"},
+    "bandits":{"name":"Patrulha de mercenários","enemies":["bandit","archer"],"reward":{"gold":35,"xp":70},"win":"ambush_win","lose":"defeat"},
+    "ruin_guard":{"name":"Guardião do santuário","enemies":["guardian"],"reward":{"gold":50,"xp":95,"item":"essence"},"win":"guardian_win","lose":"defeat"},
+    "boss":{"name":"O comandante e sua guarda","enemies":["varen","archer"],"reward":{"gold":150,"xp":180},"win":"victory","lose":"defeat"}
+  },
+  "events":{
+    "arrival":{"title":"Uma sombra sobre o vale","text":"Helena, uma curandeira, e Adrian, um veterano, juntam-se à sua jornada. Rumores indicam que Varen prepara uma invasão. O conselho de Eldoria procura alguém capaz de deter o comandante.","choices":[{"label":"Aceitar a missão","effects":[{"flag":"mission","value":true}],"next":""}]},
+    "guard":{"title":"Os portões de Eldoria","text":"Um guarda exige autorização. Seu grupo precisa obter informações antes de partir.","choices":[{"label":"Convencê-lo a cooperar","test":{"attribute":"CAR","dc":15},"success":"guard_yes","failure":"guard_no"},{"label":"Pagar 10 moedas pela informação","requires":{"gold":10},"effects":[{"gold":-10},{"flag":"intel","value":true}],"next":"guard_yes"},{"label":"Não insistir","next":""}]},
+    "guard_yes":{"title":"Uma informação valiosa","text":"O guarda revela que os mercenários usam as ruínas como depósito. A informação pode ajudá-lo a negociar com Varen.","on_enter":[{"flag":"intel","value":true},{"xp":20}],"once":true,"choices":[{"label":"Prosseguir","next":""}]},
+    "guard_no":{"title":"Acesso negado","text":"O guarda não acredita em você. O conselho ficará sabendo da insistência.","on_enter":[{"reputation":-5}],"choices":[{"label":"Recuar","next":""}]},
+    "merchant":{"title":"O mercador de Eldoria","text":"O vendedor oferece um desconto garantido a negociadores habilidosos.","choices":[{"label":"Solicitar desconto (CAR 15)","requires":{"attribute":"CAR","min":15},"effects":[{"flag":"discount","value":true}],"next":"discount_yes"},{"label":"Deixar para depois","next":""}]},
+    "discount_yes":{"title":"Um bom negócio","text":"O comerciante aceita vender os produtos com 10% de desconto. Visite a aba Mercado.","choices":[{"label":"Sair","next":""}]},
+    "mentor":{"title":"A mestra arcana","text":"A mestra revela os fundamentos de Chama Arcana a qualquer viajante. Prepare-se e volte a Eldoria para concluir o aprendizado na ficha de habilidades.","choices":[{"label":"Conhecer os fundamentos arcanos","effects":[{"discover_skill":"fire","mentor":"arcana"}],"next":""},{"label":"Voltar mais tarde","next":""}]},
+    "learned":{"title":"Uma nova técnica","text":"Você aprendeu Chama Arcana, mesmo que sua classe inicial não seja Mago.","choices":[{"label":"Continuar","next":""}]},
+    "tavern":{"title":"A taverna do vale","text":"Helena quer ajudar refugiados. Adrian prefere guardar recursos para a missão.","choices":[{"label":"Doar 15 moedas aos refugiados","requires":{"gold":15},"effects":[{"gold":-15},{"relation":"helena","delta":12},{"relation":"adrian","delta":-4},{"reputation":8},{"flag":"refugees","value":true}],"next":""},{"label":"Guardar os recursos","effects":[{"relation":"adrian","delta":5},{"relation":"helena","delta":-5}],"next":""}]},
+    "ambush":{"title":"A patrulha","text":"Dois mercenários impedem a passagem. Você pode enfrentá-los ou tentar evitar a luta.","once":true,"choices":[{"label":"Lutar","encounter":"bandits"},{"label":"Tentar passar despercebido","test":{"attribute":"AGI","dc":14},"success":"evaded","failure_encounter":"bandits"},{"label":"Voltar","next":"","repeat":true}]},
+    "evaded":{"title":"Sem ser visto","text":"Vocês passam despercebidos e localizam os suprimentos do inimigo.","on_enter":[{"xp":45},{"flag":"intel","value":true}],"once":true,"choices":[{"label":"Continuar","next":""}]},
+    "ambush_win":{"title":"Patrulha derrotada","text":"Entre os pertences há uma carta com as ordens de Varen.","on_enter":[{"flag":"intel","value":true},{"reputation":10}],"once":true,"choices":[{"label":"Prosseguir","next":""}]},
+    "herbs":{"title":"Ervas na clareira","text":"Você encontra ervas lunares, mas precisa procurá-las com cuidado.","choices":[{"label":"Coletar (2 horas)","test":{"attribute":"PER","dc":10},"effects":[{"hours":2}],"success":"herbs_yes","failure":"herbs_no"},{"label":"Sair","next":""}]},
+    "herbs_yes":{"title":"Uma boa coleta","text":"Você recolhe três ervas lunares para alquimia.","on_enter":[{"item":"herb","qty":3},{"xp":10}],"choices":[{"label":"Continuar","next":""}]},
+    "herbs_no":{"title":"Busca infrutífera","text":"As ervas estão deterioradas. Você perdeu tempo, mas pode tentar em outro momento.","choices":[{"label":"Continuar","next":""}]},
+    "prisoner":{"title":"O prisioneiro","text":"Um refugiado está preso numa jaula. A fechadura é resistente. Há rastros de patrulhas próximas.","once":true,"choices":[{"label":"Abrir a fechadura","test":{"attribute":"DES","dc":13},"success":"prisoner_yes","failure":"prisoner_no"},{"label":"Abandoná-lo","effects":[{"schedule":"prisoner_lost","hours":48},{"relation":"helena","delta":-10}],"next":""}]},
+    "prisoner_yes":{"title":"O resgate","text":"O prisioneiro conta que Varen pode ser convencido a abandonar a invasão. Ele promete ajudar os refugiados.","on_enter":[{"flag":"intel","value":true},{"xp":55},{"relation":"helena","delta":15},{"reputation":15},{"grant_trait":"resgate_corajoso"}],"once":true,"choices":[{"label":"Prosseguir","next":""}]},
+    "prisoner_no":{"title":"A fechadura resiste","text":"O ruído alerta uma patrulha. Você precisa se retirar.","on_enter":[{"schedule":"prisoner_lost","hours":48}],"choices":[{"label":"Recuar","next":""}]},
+    "prisoner_lost":{"title":"Consequência: o prisioneiro","text":"Chega a notícia de que o prisioneiro desapareceu. Helena lamenta a perda.","on_enter":[{"relation":"helena","delta":-10},{"reputation":-5}],"choices":[{"label":"Continuar","next":""}]},
+    "shrine":{"title":"Santuário perdido","text":"Inscrições ensinam técnicas de alquimia e um ritual de retorno à vida.","once":true,"choices":[{"label":"Estudar as inscrições","requires":{"attribute":"INT","min":8},"effects":[{"flag":"recipe","value":true},{"flag":"ritual","value":true},{"acquire_proficiency":"alchemy"},{"hours":3},{"xp":30}],"next":""},{"label":"Sair","next":"","repeat":true}]},
+    "crystal":{"title":"Veio de cristal","text":"Cristais vitais brilham nas paredes do santuário.","choices":[{"label":"Extrair um cristal (2 horas)","effects":[{"item":"crystal","qty":1},{"hours":2}],"next":""},{"label":"Sair","next":""}]},
+    "guardian":{"title":"O guardião adormecido","text":"Uma criatura protege uma essência rara. Você pode enfrentá-la ou recuar.","once":true,"choices":[{"label":"Enfrentar o guardião","encounter":"ruin_guard"},{"label":"Recuar","next":"","repeat":true}]},
+    "guardian_win":{"title":"Essência recuperada","text":"O guardião se desfaz. A essência de fênix é sua.","choices":[{"label":"Prosseguir","next":""}]},
+    "finale":{"title":"Diante de Varen","text":"Varen oferece uma última oportunidade de abandonar o vale. Você pode enfrentá-lo ou usar as informações reunidas para negociar.","choices":[{"label":"Enfrentar Varen","encounter":"boss"},{"label":"Negociar uma retirada","requires":{"flag":"intel"},"test":{"attribute":"CAR","dc":17},"success":"peace","failure_encounter":"boss"},{"label":"Recuar e se preparar","next":""}]},
+    "peace":{"title":"Uma paz difícil","text":"Varen aceita retirar suas tropas em troca de uma trégua. O vale sobrevive, e a campanha permanece aberta.","on_enter":[{"flag":"finished","value":true},{"xp":160},{"reputation":25}],"once":true,"choices":[{"label":"Continuar explorando","next":""}]},
+    "victory":{"title":"O vale está livre","text":"Varen foi derrotado. A história do grupo continuará com as consequências de suas escolhas.","on_enter":[{"flag":"finished","value":true},{"reputation":30}],"once":true,"choices":[{"label":"Continuar explorando","next":""}]},
+    "defeat":{"title":"Uma amarga derrota","text":"O grupo foi derrotado. Sobreviventes podem procurar recursos de recuperação; se todos morreram, será necessário iniciar outra campanha.","choices":[{"label":"Voltar ao mundo","next":""}]},
+    "road_win":{"title":"A estrada está livre","text":"O saqueador recua. A viagem pode continuar.","choices":[{"label":"Prosseguir","next":""}]}
+  }
+}

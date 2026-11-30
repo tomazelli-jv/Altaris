@@ -1,0 +1,9 @@
+{
+  "note": "Contrato proposto, ainda não conectado a nenhum servidor",
+  "protocolVersion": 1,
+  "sessionId": "example-session",
+  "commandId": "unique-client-command-id",
+  "expectedRevision": 12,
+  "type": "combat.action",
+  "payload": { "skillId": "strike", "targetId": "enemy_0" }
+}

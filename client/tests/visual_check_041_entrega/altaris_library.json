@@ -1,0 +1,38 @@
+{
+	"characters": [
+		{
+			"age": 18,
+			"appearance_description": "",
+			"attrs": {
+				"AGI": 8,
+				"CAR": 8,
+				"CON": 8,
+				"DES": 8,
+				"FOR": 8,
+				"INT": 8,
+				"PER": 8,
+				"VON": 8
+			},
+			"background": "",
+			"build": "",
+			"class_name": "Guerreiro",
+			"eye_color": "",
+			"fears": "",
+			"gender": "",
+			"goals": "",
+			"hair_color": "",
+			"height_cm": 170,
+			"id": "53127f1cedd1e933328fe888c4c4434c",
+			"motivations": "",
+			"name": "Aria de Eldoria",
+			"notes": "",
+			"origin": "Vale de Eldoria",
+			"personality": "",
+			"physical_features": "",
+			"portrait": "",
+			"race": "Humano",
+			"talent": "Nenhum",
+			"traits": []
+		}
+	]
+}

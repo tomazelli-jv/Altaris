@@ -1,0 +1,7 @@
+# Altaris — visão consolidada
+
+O documento integral aprovado encontra-se em `Altaris_GDD_v1.0.docx` nesta pasta. Este resumo acompanha a implementação inicial.
+
+Altaris é uma plataforma de RPG narrativo, estratégia por turnos e campanhas personalizadas. Modos definidos: solo, cooperativo online, campanha automatizada ou com mestre. Identidades reutilizáveis, progressão por campanha. Classes flexíveis; atributos e talentos híbridos; aprendizagem condicionada a atributos, proficiência, prática e mentores. Resolução automática, requisitos fixos, D20 e combinações. Combate por iniciativa individual, PA e fileiras; vida, energia e mana independentes. Incapacitação, testes de morte e ressurreição por magia ou poção rara. Calendário, exploração por mapa e escolhas, consequências futuras, inventário individual/coletivo, peso, sobrevivência moderada, economia dinâmica, profissões flexíveis, reputação e relações locais/individuais. Campanhas com história principal e sandbox opcional, inimigos de poder natural com evolução configurável, diálogo híbrido. Coop com privacidade, voto, separação e ausência configuráveis. Editor por formulário e visual futuro. Poderes configuráveis; IA narrativa e animações futuras.
+
+O protótipo usa um recorte offline dessas regras e campanha medieval de demonstração, **A Sombra de Varen**. Essa ambientação não restringe o objetivo final do motor. Consulte `GAME_RULES.md` para os detalhes reais da versão e o Word para todas as decisões de design.

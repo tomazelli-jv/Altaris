@@ -1,0 +1,15 @@
+{
+  "creation_rules": {"trait_points":0,"max_disadvantages":1},
+  "races": {
+    "Humano": {"description":"Versáteis e encontrados por todo o vale.","advantages":"Adaptabilidade narrativa.","limitations":"Sem efeitos mecânicos nesta versão.","requirements":{},"portraits":{"Masculino":[{"id":"human_male","image":"res://assets/art/races/human_male.webp"}],"Feminino":[{"id":"human_female","image":"res://assets/art/races/human_female.webp"}]}},
+    "Elfo": {"description":"Povos de tradições antigas e longa memória.","advantages":"Herança cultural narrativa.","limitations":"Sem efeitos mecânicos nesta versão.","requirements":{},"portraits":{"Masculino":[{"id":"elf_male","image":"res://assets/art/races/elf_male.webp"}],"Feminino":[{"id":"elf_female","image":"res://assets/art/races/elf_female.webp"}]}},
+    "Anão": {"description":"Povos conhecidos por suas comunidades e ofícios.","advantages":"Tradição narrativa.","limitations":"Sem efeitos mecânicos nesta versão.","requirements":{},"portraits":{"Masculino":[{"id":"dwarf_male","image":"res://assets/art/races/dwarf_male.webp"}],"Feminino":[{"id":"dwarf_female","image":"res://assets/art/races/dwarf_female.webp"}]}},
+    "Orc": {"description":"Povos de histórias e costumes diversos.","advantages":"Herança narrativa.","limitations":"Sem efeitos mecânicos nesta versão.","requirements":{},"portraits":{"Masculino":[{"id":"orc_male","image":"res://assets/art/races/orc_male.webp"}],"Feminino":[{"id":"orc_female","image":"res://assets/art/races/orc_female.webp"}]}},
+  },
+  "traits": {
+    "resiliente": {"name":"Resiliente","description":"Aumenta a vida máxima em 5.","category":"vantagem","cost":1,"requirements":{},"effects":{"max_hp":5},"incompatible":["fragil"]},
+    "fragil": {"name":"Constituição frágil","description":"Reduz a vida máxima em 5 e concede um ponto de característica.","category":"desvantagem","cost":-1,"requirements":{},"effects":{"max_hp":-5},"incompatible":["resiliente"]},
+    "vigoroso": {"name":"Vigoroso","description":"Aumenta a vida máxima em 5.","category":"vantagem","cost":1,"requirements":{},"effects":{"max_hp":5},"incompatible":["cicatriz"]},
+    "cicatriz": {"name":"Cicatriz duradoura","description":"Reduz a vida máxima em 5 e concede um ponto de característica.","category":"desvantagem","cost":-1,"requirements":{},"effects":{"max_hp":-5},"incompatible":["vigoroso"]}
+  }
+}

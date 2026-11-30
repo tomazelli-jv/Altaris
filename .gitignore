@@ -1,0 +1,11 @@
+.godot/
+*.tmp
+*.log
+*.translation
+export_presets.cfg
+*.apk
+*.aab
+bin/
+obj/
+.vscode/
+.DS_Store
